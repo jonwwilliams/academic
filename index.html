@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonathan W. Williams — UNC Economics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --unc-navy: #13294B;
+      --unc-blue: #4B9CD3;
+      --unc-link: #1F5B87;
+      --unc-link-hover: #0E3755;
+      --bg: #FFFFFF;
+      --surface: #F7F9FB;
+      --border: #DCE4EC;
+      --text: #222B35;
+      --muted: #5A6775;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--unc-link);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(31, 91, 135, 0.25);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    a:hover {
+      color: var(--unc-link-hover);
+      border-bottom-color: var(--unc-link-hover);
+    }
+
+    /* Top utility bar mirroring UNC Heelium theme */
+    .utility-bar {
+      background: var(--unc-navy);
+      color: #E8EEF5;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .utility-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .utility-bar a {
+      color: #E8EEF5;
+      border-bottom: none;
+    }
+    .utility-bar a:hover {
+      color: #7CC2EE;
+    }
+
+    /* Site header with Carolina Blue accent bar */
+    .site-header {
+      background: linear-gradient(135deg, rgba(19, 41, 75, 0.88) 0%, rgba(31, 78, 120, 0.78) 58%, rgba(75, 156, 211, 0.70) 100%),
+                  url('header_unc_banner.jpg') center/cover no-repeat;
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--unc-blue);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+    }
+    .site-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+    .site-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #DCEBF7;
+      font-weight: 400;
+    }
+
+    /* Primary Navigation */
+    .main-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--unc-navy);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 14px 16px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: #EDF3F8;
+      color: var(--unc-link-hover);
+    }
+    .nav-btn.active {
+      border-bottom-color: var(--unc-blue);
+      color: var(--unc-navy);
+      background: #FFFFFF;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1.page-heading {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 28px;
+      color: var(--unc-navy);
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--unc-blue);
+    }
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 21px;
+      color: var(--unc-navy);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--unc-blue);
+      padding: 18px 22px;
+      border-radius: 4px;
+      margin-top: 24px;
+      max-width: 480px;
+    }
+    .contact-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--unc-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .contact-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .scholar-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      background: var(--unc-navy);
+      color: #FFFFFF !important;
+      border: none !important;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-pill:hover {
+      background: var(--unc-link);
+    }
+    .btn-pill.secondary {
+      background: #FFFFFF;
+      color: var(--unc-navy) !important;
+      border: 1px solid var(--unc-navy) !important;
+    }
+    .btn-pill.secondary:hover {
+      background: #EDF3F8;
+    }
+
+    ul.paper-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.paper-list li {
+      padding: 11px 0 11px 16px;
+      border-bottom: 1px solid #EEF2F6;
+      position: relative;
+      font-size: 15px;
+    }
+    ul.paper-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--unc-blue);
+    }
+    ul.paper-list li:last-child {
+      border-bottom: none;
+    }
+    .paper-meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+      background: #E8F3FA;
+      color: var(--unc-navy);
+      border: 1px solid #C6E0F2;
+    }
+    .badge.paywalled {
+      background: #F6F4EF;
+      color: #6B5D45;
+      border-color: #E2D9C8;
+    }
+
+    ul.clean-list {
+      padding-left: 20px;
+      margin: 8px 0 20px;
+    }
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span><a href="https://www.unc.edu/" target="_blank" rel="noopener">The University of North Carolina at Chapel Hill</a></span>
+      <span><a href="https://econ.unc.edu/" target="_blank" rel="noopener">Department of Economics</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">Jonathan W. Williams</h1>
+      <p class="site-subtitle">UNC Economics &middot; Industrial Organization &amp; Applied Econometrics</p>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="cv">Curriculum Vitae</button>
+      <button class="nav-btn" data-page="research">Research</button>
+      <button class="nav-btn" data-page="teaching">Teaching</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="page-section active">
+      <h1 class="page-heading">Home</h1>
+      <p>Thank you for visiting my website. My research and teaching interests are in industrial organization and applied econometrics.</p>
+      <p>
+        I graduated from <a href="https://www.ohio.edu/" target="_blank" rel="noopener">Ohio University</a> with a B.A. in economics and B.S. in applied mathematics,
+        and earned my Ph.D. in economics from the <a href="https://www.virginia.edu/" target="_blank" rel="noopener">University of Virginia</a>.
+        I spent the first 6 years of my career at the <a href="https://www.uga.edu/" target="_blank" rel="noopener">University of Georgia</a>
+        before moving to <a href="https://www.unc.edu/" target="_blank" rel="noopener">UNC–Chapel Hill</a> in 2015.
+      </p>
+      <p>
+        I am currently the Chief Economist and Chief of the Office of Economics and Analytics at the FCC while on leave from UNC,
+        where I am a professor of economics and director of the
+        <a href="https://cris.web.unc.edu/" target="_blank" rel="noopener">Center for Regulatory and Industrial Studies (CRIS)</a>.
+        Please follow CRIS on Twitter (<a href="https://twitter.com/cris_uncecon" target="_blank" rel="noopener">@cris_uncecon</a>)
+        for news related to Industrial Organization in the Research Triangle.
+      </p>
+
+      <div class="contact-card">
+        <h3>Contact Info</h3>
+        <p>
+          <strong>Email:</strong> <a href="mailto:jonwms@unc.edu">jonwms@unc.edu</a><br />
+          University of North Carolina – Chapel Hill<br />
+          College of Arts &amp; Sciences, Department of Economics<br />
+          141 South Road, Gardner Hall 107, CB #3305<br />
+          Chapel Hill, NC 27599
+        </p>
+      </div>
+    </section>
+
+    <!-- CURRICULUM VITAE -->
+    <section id="cv" class="page-section">
+      <h1 class="page-heading">Curriculum Vitae</h1>
+      <p>
+        <a class="btn-pill" href="Jonathan_Williams_CV.pdf" target="_blank" rel="noopener">Download Complete CV (PDF)</a>
+      </p>
+
+      <h2>Positions</h2>
+      <ul class="clean-list">
+        <li>Chief Economist and Chief, FCC Office of Economics and Analytics, 2026–present</li>
+        <li>Professor of Economics, UNC – Chapel Hill, 2022–present</li>
+        <li>Associate Professor of Economics, UNC – Chapel Hill, 2017–2022</li>
+        <li>Assistant Professor of Economics, UNC – Chapel Hill, 2015–2017</li>
+        <li>Assistant Professor of Economics, University of Georgia, 2009–2015</li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Ph.D., Economics</strong>, University of Virginia, 2003–2009<br />
+          <span class="paper-meta">Committee: Steven Stern, Federico Ciliberto, and Maxim Engers</span>
+        </li>
+        <li>
+          <strong>B.A. in Economics and B.S. in Applied Mathematics</strong>, Ohio University, 1999–2003 (<em>Summa cum Laude</em>)
+        </li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="page-section">
+      <h1 class="page-heading">Research</h1>
+      <div class="scholar-bar">
+        <span>Visit my <a href="https://scholar.google.com/citations?user=6hxdy0UAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar page</a> for information on citations to my research.</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn-pill" href="papers/published_papers.bib" download>published_papers.bib (BibLaTeX)</a>
+          <a class="btn-pill secondary" href="Jonathan_Williams_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+
+      <h2>Working Papers and Works in Progress</h2>
+      <ul class="paper-list">
+        <li>“<a href="papers/WP_Steering_Incentives_of_Gatekeepers_Telecom.pdf" target="_blank" rel="noopener">Steering Incentives of Gatekeepers in the Telecommunications Industry</a>” with Brian McManus, Aviv Nevo, and Zach Nolan (<em>submitted</em>) <span class="badge">PDF</span></li>
+        <li>“<a href="papers/WP_Tragedy_of_the_Last_Mile_Congestion_Broadband.pdf" target="_blank" rel="noopener">The Tragedy of The Last Mile: Economic Solutions to Congestion in Broadband Networks</a>” with Jacob Malone and Aviv Nevo (<em>Reject and Resubmit at American Economic Review</em>) <span class="badge">PDF</span></li>
+        <li>“<a href="papers/WP_Are_Auctions_an_Upgrade_to_Revenue_Management.pdf" target="_blank" rel="noopener">Are Auctions an Upgrade to Revenue Management? Evidence from the Airline Industry</a>” with Alex Marsh and Garrett Scott (<em>Revise and Resubmit at Quantitative Marketing and Economics</em>) <span class="badge">PDF</span></li>
+        <li>“<a href="papers/WP_Endogenous_Use_of_Electricity_Storage_Long_Run.pdf" target="_blank" rel="noopener">Endogenous Use of Electricity Storage in the Long Run</a>” with Alex Marsh, Hannah Rubenstein, Drew Van Kuiken, and Andrew Yates (<em>submitted</em>) <span class="badge">PDF</span></li>
+        <li>“Price Personalization in the Airline Industry” with Andrii Babii, Alex Marsh, and Garrett Scott (<em>submitted</em>)</li>
+        <li>“<a href="papers/WP_Do_ISPs_Have_an_Incentive_to_Prevent_Media_Piracy.pdf" target="_blank" rel="noopener">Do ISPs Have an Incentive to Prevent Media Piracy?</a>” with Zach Nolan and Haoran Zhang (<em>submitted</em>) <span class="badge">PDF (earlier draft)</span></li>
+        <li>“<a href="papers/WP_Revenue_Management_with_Reallocation.pdf" target="_blank" rel="noopener">Revenue Management with Reallocation</a>” with Alex Marsh and Garrett Scott <span class="badge">PDF</span></li>
+        <li>“<a href="papers/WP_Gatekeeping_Allocating_Infrastructure_Airlines.pdf" target="_blank" rel="noopener">Gatekeeping: Allocating Infrastructure in the Airline Industry</a>” with Austin Drukker, Alexander Luttmann, Garrett Scott, and Francesco Slataper (<em>submitted</em>) <span class="badge">PDF</span></li>
+        <li>“Do we have the Need, the Need for Speed?” with Matt Ross (<em>submitted</em>)</li>
+        <li>“Demand Complementarities and Competition in the Airline Industry” with Bowen Li, Nate Miller, Drew Van Kuiken, and Nick Rupp</li>
+        <li>“Turbulent Times: The Airline Industry 1993–2026” with Bowen Li, Nate Miller, Drew Van Kuiken, and Nick Rupp</li>
+        <li>“Taxation in Networks: Evidence from the Airline Industry” with David Agrawal and Quinton White</li>
+        <li>“Measuring the Implications of Dynamic Free Riding” with Fei Li, Katja Seim, and Haoran Zhang</li>
+        <li>“Market Definitions in Telecommunications” with Aviv Nevo, Katja Seim, and Rongze Zhang</li>
+        <li>“Net Neutrality” with Brian McManus, Aviv Nevo, and Zach Nolan</li>
+      </ul>
+
+      <h2>Publications</h2>
+      <ul class="paper-list">
+        <li>“<a href="papers/PUB_Does_Pricing_Internet_Usage_Steer_or_Meter_ReStat.pdf" target="_blank" rel="noopener">Does Pricing of Internet Usage Steer Consumers or Meter Usage? Evidence from a Pricing Experiment</a>” with Brian McManus, Aviv Nevo, and Zach Nolan, <em>Review of Economics and Statistics</em>, 2026, 1–45 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Should_I_Stay_or_Should_I_Go_Airline_Web_Traffic.pdf" target="_blank" rel="noopener">Should I Stay or Should I Go? An Empirical Analysis of Consumer Behavior Using Airline Web-Traffic Data</a>” with Alex Marsh, Garrett Scott, and Drew Van Kuiken, <em>Economics of Transportation</em>, 2025, 43, 100425 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Competition_and_Investment_CRTC_TPIA_RIO.pdf" target="_blank" rel="noopener">Competition and Investment in Telecommunications: Evidence from CRTC’s Third-Party ISP Access</a>” with Matt Ross, <em>Review of Industrial Organization</em>, 2025, 66(4), 469–491 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Price_Discrimination_International_Airlines_REStud_2023.pdf" target="_blank" rel="noopener">Price Discrimination in International Airline Markets</a>” with Gaurab Aryal and Charlie Murry, <em>Review of Economic Studies</em>, 2024, 91(2), 641–689 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Is_OTT_Video_Substitute_for_TV_Cord_Cutting_ReStat_2023.pdf" target="_blank" rel="noopener">Is OTT Video a Substitute for TV? Policy Insights from Cord-Cutting</a>” with Jacob Malone, Aviv Nevo, and Zach Nolan, <em>Review of Economics and Statistics</em>, 2023, 105(6), 1615–1623 <span class="badge">PDF</span></li>
+        <li>“<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4069025" target="_blank" rel="noopener">Leadership and Productivity: A Study of US Automobile Assembly Plants</a>” with Soledad Giardili and Kamalini Ramdas, <em>Management Science</em>, 2023, 69(3), 1500–1517 <span class="badge paywalled">SSRN</span></li>
+        <li>“<a href="papers/PUB_Distribution_of_Surplus_Pharma_ParIV_JLE_2020.pdf" target="_blank" rel="noopener">The Distribution of Surplus in the US Pharmaceutical Industry: Evidence from Paragraph (iv) Patent Litigation Decisions</a>” with Ruben Jacobo-Rubio and John Turner, <em>Journal of Law &amp; Economics</em>, 2020, 63(2), 203–238 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Collusive_Pricing_Patterns_US_Airlines_IJIO_2019.pdf" target="_blank" rel="noopener">Collusive Pricing Patterns in the US Airline Industry</a>” with Federico Ciliberto and Edwin Watkins, <em>International Journal of Industrial Organization</em>, 2019, 62, 136–157 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Taxation_in_the_Aviation_Industry_TRR_2019.pdf" target="_blank" rel="noopener">Taxation in the Aviation Industry: Insights and Challenges</a>” with David Agrawal and Quinton White, <em>Transportation Research Record</em>, 2019, 2673(9), 666–673 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Network_Structure_Consolidation_Airlines_RIO_2019.pdf" target="_blank" rel="noopener">Network Structure and Consolidation in the US Airline Industry</a>” with Federico Ciliberto and Emily Cook, <em>Review of Industrial Organization</em>, 2019, 54, 3–36 <span class="badge">PDF</span></li>
+        <li>“<a href="https://www.sciencedirect.com/science/article/abs/pii/S0144818818301133" target="_blank" rel="noopener">Trends in Private Patent Costs and Rents for Publicly-Traded United States Firms</a>” with James Bessen, Peter Neuhausler, and John Turner, <em>International Review of Law and Economics</em>, 2018, 56, 53–69 <span class="badge paywalled">Publisher</span></li>
+        <li>“<a href="papers/PUB_Off_Label_Use_of_Pharmaceuticals_JIE_2018.pdf" target="_blank" rel="noopener">Off-Label Use of Pharmaceuticals: A Detection Controlled Estimation Approach</a>” with David Bradford and John Turner, <em>Journal of Industrial Economics</em>, 2018, 66(4), 866–903 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Effects_of_Mergers_and_Divestitures_Airlines_TRR_2017.pdf" target="_blank" rel="noopener">Effects of Mergers and Divestitures on Airline Fares</a>” with Zhou Zhang and Federico Ciliberto, <em>Transportation Research Record</em>, 2017, 2603(1), 98–104 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Robust_Scheduling_Practices_Airlines_MS_2016.pdf" target="_blank" rel="noopener">Robust Scheduling Practices in the U.S. Airline Industry: Costs, Returns, and Inefficiencies</a>” with Scott Atkinson and Kamalini Ramdas, <em>Management Science</em>, 2016, 62(11), 3372–3391 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Usage_Based_Pricing_Broadband_ECTA_2016.pdf" target="_blank" rel="noopener">Usage-Based Pricing and Demand for Residential Broadband</a>” with Aviv Nevo and John Turner, <em>Econometrica</em>, 2016, 84(2), 411–443 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Barriers_to_Entry_AIR21_ReStat_2015.pdf" target="_blank" rel="noopener">Barriers to Entry in the Airline Industry: A Multidimensional Regression-Discontinuity Analysis of AIR-21</a>” with Connan Snider, <em>Review of Economics and Statistics</em>, 2015, 97(5), 1002–1022 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Multimarket_Contact_Tacit_Collusion_RAND_2014.pdf" target="_blank" rel="noopener">Does Multimarket Contact Facilitate Tacit Collusion? Inference on Conduct Parameters in the Airline Industry</a>” with Federico Ciliberto, <em>RAND Journal of Economics</em>, 2014, 45(4), 764–791 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Do_Three_Part_Tariffs_Improve_Efficiency_TP_2014.pdf" target="_blank" rel="noopener">Do Three-Part Tariffs Improve Efficiency in Residential Broadband Networks?</a>” with Jacob Malone and John Turner, <em>Telecommunications Policy</em>, 2014, 38(11), 1035–1045 <span class="badge">PDF</span></li>
+        <li>“<a href="https://www.sciencedirect.com/science/article/abs/pii/S0928765513000778" target="_blank" rel="noopener">Non-Separable Pollution Control: Implications for a CO2 Emissions Cap and Trade System</a>” with Mark D. Agee, Scott Atkinson, and Thomas Crocker, <em>Resource and Energy Economics</em>, 2014, 36(1), 64–82 <span class="badge paywalled">Publisher</span></li>
+        <li>“<a href="papers/PUB_Stock_Price_Movements_Operational_Airlines_MSOM_2013.pdf" target="_blank" rel="noopener">Can Financial Markets Inform Operational Improvement Efforts? Evidence from the Airline Industry</a>” with Marc Lipson and Kamalini Ramdas, <em>Manufacturing &amp; Service Operations Management</em>, 2013, 15(3), 405–422 <span class="badge">PDF</span></li>
+        <li>“<a href="papers/PUB_Limited_Access_Airport_Facilities_JLE_2010.pdf" target="_blank" rel="noopener">Limited Access to Airport Facilities and Market Power in the Airline Industry</a>” with Federico Ciliberto, <em>Journal of Law &amp; Economics</em>, 2010, 53(3), 467–495 <span class="badge">PDF</span></li>
+      </ul>
+
+      <h2>Policy Publications</h2>
+      <ul class="paper-list">
+        <li>Supercharging Energy Storage Innovations in North Carolina</li>
+      </ul>
+
+      <h2>Conference Proceedings</h2>
+      <ul class="paper-list">
+        <li>“<a href="papers/CONF_CableMon_USENIX_NSDI_2020.pdf" target="_blank" rel="noopener">CableMon: Improving the Reliability of Cable Broadband Networks via Proactive Network Maintenance</a>” with Jiyao Hu, Zhenyu Zhou, Xiaowei Yang, and Jacob Malone, <em>Proceedings of the 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI ’20)</em> <span class="badge">PDF</span></li>
+      </ul>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="page-section">
+      <h1 class="page-heading">Teaching</h1>
+      <h2>Courses Taught at UNC</h2>
+      <ul class="clean-list">
+        <li><strong>Econ 370:</strong> Economic Applications of Data Science</li>
+        <li><strong>Econ 545:</strong> Advanced Industrial Organization</li>
+        <li><strong>Econ 848:</strong> Empirical Industrial Organization II (PhD)</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Jonathan W. Williams &middot; Department of Economics &middot; University of North Carolina at Chapel Hill
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.page-section');
+
+    function showPage(pageId) {
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+      sections.forEach(s => s.classList.toggle('active', s.id === pageId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showPage(btn.dataset.page);
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + btn.dataset.page);
+        }
+      });
+    });
+
+    // Support direct hash links (#cv, #research, #teaching)
+    const initialHash = window.location.hash.replace('#', '');
+    if (['home', 'cv', 'research', 'teaching'].includes(initialHash)) {
+      showPage(initialHash);
+    }
+  </script>
+</body>
+</html>
