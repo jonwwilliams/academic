@@ -11,13 +11,15 @@
     :root {
       --unc-navy: #13294B;
       --unc-blue: #4B9CD3;
-      --unc-link: #1F5B87;
-      --unc-link-hover: #0E3755;
+      --unc-link: #1D4F7A;
+      --unc-link-hover: #13294B;
+      --unc-slate: #4F758B;
+      --unc-tint: #EAF4FB;
+      --unc-tint-hover: #D6E9F6;
+      --unc-border: #C4D9E8;
       --bg: #FFFFFF;
-      --surface: #F7F9FB;
-      --border: #DCE4EC;
-      --text: #222B35;
-      --muted: #5A6775;
+      --text: #13294B;
+      --muted: #4F758B;
     }
 
     * { box-sizing: border-box; }
@@ -30,12 +32,13 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 15.5px;
       line-height: 1.65;
+      overflow-x: clip;
     }
 
     a {
       color: var(--unc-link);
       text-decoration: none;
-      border-bottom: 1px solid rgba(31, 91, 135, 0.25);
+      border-bottom: 1px solid rgba(29, 79, 122, 0.28);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     a:hover {
@@ -43,20 +46,27 @@
       border-bottom-color: var(--unc-link-hover);
     }
 
-    /* Site header with Carolina Blue accent bar */
+    /* Sticky site header + primary navigation */
     .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
       background: var(--unc-navy);
       color: #FFFFFF;
-      border-bottom: 4px solid var(--unc-blue);
+      box-shadow: 0 2px 8px rgba(19, 41, 75, 0.14);
+    }
+    .header-brand {
+      background: var(--unc-navy);
+      border-bottom: 3px solid var(--unc-blue);
     }
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 26px 24px;
+      padding: 12px 24px;
     }
     .site-title {
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 32px;
+      font-size: 24px;
       font-weight: 700;
       margin: 0;
       line-height: 1.2;
@@ -65,18 +75,15 @@
 
     /* Primary Navigation */
     .main-nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: var(--unc-tint);
+      border-bottom: 1px solid var(--unc-border);
     }
     .nav-inner {
       max-width: 960px;
       margin: 0 auto;
       padding: 0 24px;
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
     }
     .nav-btn {
@@ -86,15 +93,15 @@
       border-bottom: 3px solid transparent;
       color: var(--unc-navy);
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 14px 16px 11px;
+      padding: 10px 14px 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .nav-btn:hover {
-      background: #EDF3F8;
+      background: var(--unc-tint-hover);
       color: var(--unc-link-hover);
     }
     .nav-btn.active {
@@ -112,6 +119,11 @@
     .page-section {
       display: none;
       animation: fadeIn 0.2s ease;
+      scroll-margin-top: 112px;
+    }
+    .page-section h2,
+    h1.page-heading {
+      scroll-margin-top: 112px;
     }
     .page-section.active {
       display: block;
@@ -135,12 +147,12 @@
       color: var(--unc-navy);
       margin: 28px 0 12px;
       padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--unc-border);
     }
 
     .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--unc-tint);
+      border: 1px solid var(--unc-border);
       border-left: 4px solid var(--unc-blue);
       padding: 18px 22px;
       border-radius: 4px;
@@ -161,8 +173,8 @@
     }
 
     .scholar-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--unc-tint);
+      border: 1px solid var(--unc-border);
       border-radius: 4px;
       padding: 12px 16px;
       margin-bottom: 24px;
@@ -194,7 +206,7 @@
       border: 1px solid var(--unc-navy) !important;
     }
     .btn-pill.secondary:hover {
-      background: #EDF3F8;
+      background: var(--unc-tint-hover);
     }
 
     ul.paper-list {
@@ -204,7 +216,7 @@
     }
     ul.paper-list li {
       padding: 11px 0 11px 16px;
-      border-bottom: 1px solid #EEF2F6;
+      border-bottom: 1px solid var(--unc-border);
       position: relative;
       font-size: 15px;
     }
@@ -233,9 +245,9 @@
       border-radius: 10px;
       margin-left: 6px;
       vertical-align: middle;
-      background: #E8F3FA;
+      background: var(--unc-tint);
       color: var(--unc-navy);
-      border: 1px solid #C6E0F2;
+      border: 1px solid var(--unc-border);
     }
     .badge.paywalled {
       background: #F6F4EF;
@@ -252,31 +264,57 @@
     }
 
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      background: var(--unc-tint);
+      border-top: 1px solid var(--unc-border);
       color: var(--muted);
       font-size: 13px;
       padding: 20px 24px;
       text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 16px;
+      }
+      .site-title {
+        font-size: 20px;
+      }
+      .nav-inner {
+        padding: 0 12px;
+        gap: 2px;
+      }
+      .nav-btn {
+        font-size: 13.5px;
+        padding: 8px 10px 7px;
+      }
+      .container {
+        padding: 24px 16px 48px;
+      }
+      .page-section,
+      .page-section h2,
+      h1.page-heading {
+        scroll-margin-top: 96px;
+      }
     }
   </style>
 </head>
 <body>
 
   <header class="site-header">
-    <div class="header-inner">
-      <h1 class="site-title">Jonathan W. Williams</h1>
+    <div class="header-brand">
+      <div class="header-inner">
+        <h1 class="site-title">Jonathan W. Williams</h1>
+      </div>
     </div>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="nav-inner">
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="cv">CV</button>
+        <button class="nav-btn" data-page="research">Research</button>
+        <button class="nav-btn" data-page="teaching">Teach</button>
+      </div>
+    </nav>
   </header>
-
-  <nav class="main-nav" aria-label="Primary Navigation">
-    <div class="nav-inner">
-      <button class="nav-btn active" data-page="home">Home</button>
-      <button class="nav-btn" data-page="cv">Curriculum Vitae</button>
-      <button class="nav-btn" data-page="research">Research</button>
-      <button class="nav-btn" data-page="teaching">Teaching</button>
-    </div>
-  </nav>
 
   <main class="container">
 
