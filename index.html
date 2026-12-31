@@ -43,56 +43,24 @@
       border-bottom-color: var(--unc-link-hover);
     }
 
-    /* Top utility bar mirroring UNC Heelium theme */
-    .utility-bar {
-      background: var(--unc-navy);
-      color: #E8EEF5;
-      font-size: 12px;
-      letter-spacing: 0.02em;
-    }
-    .utility-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 8px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .utility-bar a {
-      color: #E8EEF5;
-      border-bottom: none;
-    }
-    .utility-bar a:hover {
-      color: #7CC2EE;
-    }
-
     /* Site header with Carolina Blue accent bar */
     .site-header {
-      background: linear-gradient(135deg, rgba(19, 41, 75, 0.88) 0%, rgba(31, 78, 120, 0.78) 58%, rgba(75, 156, 211, 0.70) 100%),
-                  url('header_unc_banner.jpg') center/cover no-repeat;
+      background: var(--unc-navy);
       color: #FFFFFF;
       border-bottom: 4px solid var(--unc-blue);
     }
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 36px 24px 28px;
+      padding: 26px 24px;
     }
     .site-title {
       font-family: 'Source Serif 4', Georgia, serif;
       font-size: 32px;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0;
       line-height: 1.2;
       color: #FFFFFF;
-    }
-    .site-subtitle {
-      margin: 0;
-      font-size: 15px;
-      color: #DCEBF7;
-      font-weight: 400;
     }
 
     /* Primary Navigation */
@@ -295,17 +263,9 @@
 </head>
 <body>
 
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <span><a href="https://www.unc.edu/" target="_blank" rel="noopener">The University of North Carolina at Chapel Hill</a></span>
-      <span><a href="https://econ.unc.edu/" target="_blank" rel="noopener">Department of Economics</a></span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="header-inner">
       <h1 class="site-title">Jonathan W. Williams</h1>
-      <p class="site-subtitle">UNC Economics &middot; Industrial Organization &amp; Applied Econometrics</p>
     </div>
   </header>
 
@@ -385,7 +345,6 @@
         <span>Visit my <a href="https://scholar.google.com/citations?user=6hxdy0UAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar page</a> for information on citations to my research.</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a class="btn-pill" href="papers/published_papers.bib" download>published_papers.bib (BibLaTeX)</a>
-          <a class="btn-pill secondary" href="Jonathan_Williams_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         </div>
       </div>
 
